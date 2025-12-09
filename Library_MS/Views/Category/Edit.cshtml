@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Category</title>
+    <style>
+        /* Same styles as the Create View */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-lg {
+            font-size: 1.2em;
+            padding: 12px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">Edit Category</div>
+            <div class="card-body">
+                <form id="editForm" method="post" action="/Category/Edit/@Model.Id">
+                    <div class="form-group">
+                        <label for="Name" class="form-label">Category Name</label>
+                        <input type="text" id="Name" name="Name" class="form-control" value="@Model.Name" placeholder="Update category name" required />
+                        <small id="nameError" style="color: red; display: none;">Category name is required.</small>
+                    </div>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-primary btn-lg" onclick="validateForm()">Save</button>
+                        <a href="/Category/Index" class="btn btn-secondary btn-lg">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function validateForm() {
+            const nameInput = document.getElementById('Name');
+            const nameError = document.getElementById('nameError');
+
+            if (!nameInput.value.trim()) {
+                nameError.style.display = 'block';
+                nameInput.focus();
+            } else {
+                nameError.style.display = 'none';
+                document.getElementById('editForm').submit();
+            }
+        }
+    </script>
+</body>
+</html>

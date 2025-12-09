@@ -1,0 +1,27 @@
+﻿@model Book
+
+<h1 style="color: #2c3e50; text-align: center; margin-bottom: 20px;">@Model.Title</h1>
+
+<!-- Book Details Card -->
+<div style="width: 100%; max-width: 600px; margin: 0 auto; border: 1px solid #dcdcdc; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); background-color: #f8f9fa;">
+    <!-- Book Image (Circular) -->
+    <div style="display: flex; justify-content: center; align-items: center; margin-top: 20px;">
+        <img src="~/images/@Model.ImageUrl" alt="Book Image" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 2px solid #dcdcdc;" />
+    </div>
+
+    <!-- Book Content -->
+    <div style="padding: 20px;">
+        <h3 style="color: #2c3e50; font-size: 24px; margin-bottom: 15px;">@Model.Title</h3>
+        <p style="color: #7f8c8d; font-size: 16px; margin: 5px 0;">Author: @Model.Author</p>
+        <p style="color: #7f8c8d; font-size: 16px; margin: 5px 0;">Category: @Model.Category</p>
+        <p style="color: #7f8c8d; font-size: 16px; margin: 5px 0;">Price: $@Model.Price</p>
+        <p style="color: #7f8c8d; font-size: 16px; margin: 5px 0;">Stock: @Model.Stock</p>
+        <p style="color: #7f8c8d; font-size: 16px; margin: 5px 0;">Publish Date: @Model.PublishDate.ToString("MMMM dd, yyyy")</p>
+    </div>
+
+    <!-- Actions Section -->
+    <div style="display: flex; justify-content: space-between; padding: 15px 20px; background-color: #ecf0f1;">
+        <a href="#" style="color: #27ae60; text-decoration: none; font-weight: bold;">Buy Now</a>
+        <a href="#" style="color: #2980b9; text-decoration: none; font-weight: bold;">Add to Cart</a>
+    </div>
+</div>

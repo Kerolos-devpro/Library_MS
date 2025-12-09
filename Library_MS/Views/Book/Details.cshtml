@@ -1,0 +1,23 @@
+﻿@model Book
+<div style="max-width: 600px; border: 1px solid #bdc3c7; border-radius: 10px; padding: 20px; margin: 20px auto; display: flex; flex-direction: column; align-items: center; background-color: #f4f6f7;">
+    <!-- Display the book photo -->
+    <img src="/images/@Model.ImageUrl" alt="Book Image" style="max-width: 100%; height: auto; border-radius: 10px; margin-bottom: 20px;">
+
+    <h2 style="color: #2c3e50; margin-bottom: 15px; font-size: 28px; font-weight: bold;">@Model.Title</h2>
+    <p style="font-size: 18px; color: #34495e;"><strong>Author:</strong> @Model.Author</p>
+    <p style="font-size: 18px; color: #34495e;"><strong>Status:</strong> @Model.Status</p>
+    <p style="font-size: 18px; color: #34495e;"><strong>Price:</strong> $@Model.Price</p>
+    <p style="font-size: 18px; color: #34495e;"><strong>Stock:</strong> @Model.Stock</p>
+    <p style="font-size: 18px; color: #34495e;"><strong>Publish Date:</strong> @Model.PublishDate.ToShortDateString()</p>
+
+    <!-- Action buttons styled for better appearance -->
+    <div style="display: flex; gap: 15px; width: 100%; justify-content: center; margin-top: 20px;">
+        <a href="/Book/Edit/@Model.Id" style="background-color: #2980b9; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">Edit</a>
+        <a href="/Book/Index" style="background-color: #34495e; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">Back</a>
+    </div>
+</div>
+
+<!-- Background Color for the Page -->
+<div style="background-color: #ecf0f1; padding: 30px;">
+    <!-- The rest of the page content goes here -->
+</div>

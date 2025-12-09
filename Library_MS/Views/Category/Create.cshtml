@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Category</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #28a745;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .form-control:focus {
+            border-color: #28a745;
+            outline: none;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-lg {
+            font-size: 1.2em;
+            padding: 12px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">Create New Category</div>
+            <div class="card-body">
+                <form id="createForm" method="post" action="/Category/Create">
+                    <div class="form-group">
+                        <label for="Name" class="form-label">Category Name</label>
+                        <input type="text" id="Name" name="Name" class="form-control" placeholder="Enter category name" required />
+                        <small id="nameError" style="color: red; display: none;">Category name is required.</small>
+                    </div>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-success btn-lg" onclick="validateForm()">Create</button>
+                        <a href="/Category/Index" class="btn btn-secondary btn-lg">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function validateForm() {
+            const nameInput = document.getElementById('Name');
+            const nameError = document.getElementById('nameError');
+
+            if (!nameInput.value.trim()) {
+                nameError.style.display = 'block';
+                nameInput.focus();
+            } else {
+                nameError.style.display = 'none';
+                document.getElementById('createForm').submit();
+            }
+        }
+    </script>
+</body>
+</html>

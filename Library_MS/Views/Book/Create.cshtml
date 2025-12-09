@@ -1,0 +1,131 @@
+﻿@model Book
+
+<h1 style="color: #2c3e50; text-align: center; margin-bottom: 20px;">Create Book</h1>
+<form asp-action="Create" method="post" id="createBookForm" enctype="multipart/form-data" style="max-width: 600px; margin: auto; background-color: #f8f9fa; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+
+    <div style="margin-bottom: 15px;">
+        <label style="color: #34495e; font-weight: bold;">Title:</label>
+        <input asp-for="Title" id="Title" style="width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; margin-top: 5px;" />
+        <span id="titleError" style="color: #e74c3c;"></span>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label style="color: #34495e; font-weight: bold;">Author:</label>
+        <input asp-for="Author" id="Author" style="width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; margin-top: 5px;" />
+        <span id="authorError" style="color: #e74c3c;"></span>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label style="color: #34495e; font-weight: bold;">Stock:</label>
+        <input asp-for="Stock" id="Stock" type="number" style="width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; margin-top: 5px;" />
+        <span id="stockError" style="color: #e74c3c;"></span>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label style="color: #34495e; font-weight: bold;">Price:</label>
+        <input asp-for="Price" id="Price" type="number" step="0.01" style="width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; margin-top: 5px;" />
+        <span id="priceError" style="color: #e74c3c;"></span>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label style="color: #34495e; font-weight: bold;">Publish Date:</label>
+        <input asp-for="PublishDate" id="PublishDate" type="date" style="width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; margin-top: 5px;" />
+        <span id="publishDateError" style="color: #e74c3c;"></span>
+    </div>
+
+    <!-- Image Upload and Preview -->
+    <div style="margin-bottom: 15px;">
+        <label style="color: #34495e; font-weight: bold;">Upload Image:</label>
+        <input type="file" id="BookImage" name="ImageUrl" accept="image/*" style="padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; margin-top: 5px;" />
+        <div id="imagePreview" style="margin-top: 10px;">
+            <img id="previewImage" src="" alt="Image preview" style="max-width: 100%; max-height: 200px; display: none;" />
+        </div>
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label style="color: #34495e; font-weight: bold;">Category:</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" style="width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; margin-top: 5px;">
+            <option value="">Select a Category</option> <!-- Optional: Default empty option -->
+        </select>
+        <span asp-validation-for="CategoryId" style="color: #e74c3c;"></span>
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+        <button type="submit" style="background-color: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; transition: background-color 0.3s;">
+            Save
+        </button>
+        <a href="/Book/Index" style="color: #2980b9; margin-left: 15px; font-size: 16px; text-decoration: none;">
+            Back
+        </a>
+    </div>
+</form>
+
+<script>
+    // Image preview logic
+    const fileInput = document.getElementById('BookImage');
+    const previewImage = document.getElementById('previewImage');
+
+    fileInput.addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                previewImage.src = e.target.result;
+                previewImage.style.display = 'block'; // Show preview
+            };
+            reader.readAsDataURL(file);
+        } else {
+            previewImage.style.display = 'none'; // Hide preview
+        }
+    });
+
+    // Form validation
+    document.getElementById('createBookForm').addEventListener('submit', function (e) {
+        let isValid = true;
+
+        // Clear previous error messages
+        document.getElementById('titleError').textContent = '';
+        document.getElementById('authorError').textContent = '';
+        document.getElementById('stockError').textContent = '';
+        document.getElementById('priceError').textContent = '';
+        document.getElementById('publishDateError').textContent = '';
+
+        // Validate Title
+        const title = document.getElementById('Title').value.trim();
+        if (title === '') {
+            document.getElementById('titleError').textContent = 'Title is required.';
+            isValid = false;
+        }
+
+        // Validate Author
+        const author = document.getElementById('Author').value.trim();
+        if (author === '') {
+            document.getElementById('authorError').textContent = 'Author is required.';
+            isValid = false;
+        }
+
+        // Validate Stock
+        const stock = document.getElementById('Stock').value.trim();
+        if (stock === '' || isNaN(stock) || stock <= 0) {
+            document.getElementById('stockError').textContent = 'Stock must be a positive number.';
+            isValid = false;
+        }
+
+        // Validate Price
+        const price = document.getElementById('Price').value.trim();
+        if (price === '' || isNaN(price) || price <= 0) {
+            document.getElementById('priceError').textContent = 'Price must be a positive number.';
+            isValid = false;
+        }
+
+        // Validate Publish Date
+        const publishDate = document.getElementById('PublishDate').value.trim();
+        if (publishDate === '') {
+            document.getElementById('publishDateError').textContent = 'Publish Date is required.';
+            isValid = false;
+        }
+
+      
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+</script>
